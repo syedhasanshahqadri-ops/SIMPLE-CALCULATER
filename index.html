@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: white;
+       color: black;
+        text-align: center;
+    }
+    h1{
+        color: white;
+    }
+    p{
+        color: white;
+        font-size: 50px;
+    }
+    input{
+        padding: 10px;
+        margin: 10px;
+        color: black;
+        background-color: white;
+        border-radius: 5px;
+        border:5px solid white;
+        border: none;
+        width: 200px;
+
+    }
+    select{
+        padding: 10px;
+        margin: 10px;
+        color: black;
+        background-color: white;
+        border-radius: 5px;
+        border: none;
+        width: 200px;
+
+    }
+    button{
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+        background-color:white;
+        color: rgb(2, 2, 54);
+    }
+    button:hover{
+        background-color: rgb(2, 2, 54);
+        color: white;
+        border: 2px solid white;
+        scale: 1.1;
+     transition: all 0.3s ease-in-out;
+    }
+    .container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 500px;
+        width: 300px;
+        border: 5px solid rgb(116, 109, 109);
+        border-radius: 10px;
+        background-color: rgb(2, 2, 54);
+
+    }
+
+</style>
+<body>
+    
+    <div class="container">
+  <h1>SIMPLE CALCULATER</h1>
+  <input type="number" placeholder="Enter your first number" id="a">
+  <input type="number" placeholder="Enter your Second  number" id="b">
+ <select name="Select your operator" >
+
+  <option value="+" id="add">Add</option>
+  <option value="-" id="subtract">Subtract</option>
+  <option value="*" id="multiply">Multiply</option>
+  <option value="/" id="divide">Divide</option>
+</select>
+
+ <p id="result">0</p>
+ <button onclick="calculate()">Calculate</button>
+    </div>
+    <script>
+        function calculate() {
+            var a = document.getElementById('a').value;
+            var b = document.getElementById('b').value;
+            var operator = document.querySelector('select').value;
+
+            switch(operator) {
+                case '+':
+                    document.getElementById('result').innerText = parseInt(a) + parseInt(b);
+                    break;
+                case '-':
+                    document.getElementById('result').innerText = parseInt(a) - parseInt(b);
+                    break;
+                case '*':
+                    document.getElementById('result').innerText = parseInt(a) * parseInt(b);
+                    break;
+                case '/':
+                    document.getElementById('result').innerText = parseInt(a) / parseInt(b);
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
